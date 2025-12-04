@@ -17,7 +17,7 @@ def point_in_circle(x, y, radius=1):
     True
 
     """
-    ...
+    return x**2 + y**2 <= radius**2
 
 def calculate_pi_timeit(points):
     """
@@ -28,7 +28,13 @@ def calculate_pi_timeit(points):
         """
         Calculates an approximated value of pi by the Monte Carlo method.
         """
-        ...
+        random_points = np.random.random_sample((points, 2))
+        distances_squared = random_points[:, 0]**2 + random_points[:, 1]**2
+        points_inside = np.sum(distances_squared <= 1.0)
+       
+        pi_approx = 4 * points_inside / points
+        return pi_approx
+    
     return calculate_pi
 
 
